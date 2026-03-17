@@ -1,0 +1,22 @@
+# Supervised-only config: train with FUMPE + CAD-PE pixel-level data
+_base_: "default.yaml"
+
+supervision:
+  use_fumpe: true
+  use_cadpe: true
+  use_aug_rspect: false
+  use_rspect_weak: false
+
+method:
+  use_pseudo_labels: false
+  use_box_supervision: false
+  use_label_harmonization: false
+  use_consistency_loss: false
+  use_source_aware_weighting: false
+
+loss:
+  consistency_weight: 0.0
+
+wandb:
+  run_name: "supervised_only"
+  tags: ["supervised", "baseline"]

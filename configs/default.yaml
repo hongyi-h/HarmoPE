@@ -1,0 +1,131 @@
+# =============================================================
+# HarmoPE Default Configuration
+# =============================================================
+project_name: "HarmoPE"
+seed: 42
+device: "cuda"  # cuda / cpu / mps
+
+# --- Paths ---
+data:
+  base_dir: "../data"
+  fumpe_dir: "../data/FUMPE"
+  cadpe_dir: "../data/CAD-PE"
+  rspect_dir: "../data/RSPECT_Tiny"
+  manifest_dir: "manifests"
+  pseudo_label_dir: "pseudo_labels"
+  save_dir: "outputs"
+
+# --- Image & 2.5D ---
+image_size: 256
+num_input_slices: 5          # k adjacent slices
+ct_window_center: 250
+ct_window_width: 700
+
+# --- Model ---
+model:
+  encoder_name: "resnet34"
+  encoder_weights: "imagenet"
+  in_channels: 5
+  classes: 1
+  dropout: 0.2
+  freeze_encoder: false
+
+# --- Training ---
+training:
+  batch_size: 8
+  epochs: 60
+  optimizer: "adamw"
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  scheduler: "cosine"
+  warmup_epochs: 3
+  grad_accumulation_steps: 1
+  amp: true                   # mixed precision
+  num_workers: 2
+  pin_memory: true
+  early_stopping_patience: 15
+  val_interval: 1
+
+# --- Loss weights ---
+loss:
+  dice_weight: 1.0
+  bce_weight: 0.5
+  focal_weight: 0.0          # disabled by default
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  consistency_weight: 0.2
+  # source-aware weights
+  strong_weight: 1.0
+  box_weight: 0.6
+  weak_weight: 0.3
+
+# --- Pseudo label ---
+pseudo_label:
+  threshold: 0.5
+  use_soft: false             # if true, keep raw probs; else binarise
+  negative_as_background: true
+  connected_component_filter: true
+  min_component_size: 10
+
+# --- Box supervision ---
+box_supervision:
+  mode: "soft"                # hard / soft / gaussian
+  center_ratio: 0.6           # fraction of box treated as high-confidence
+  boundary_value: 0.5         # value assigned to boundary band
+  expansion_px: 0             # pixels to expand box
+  shrink_px: 0                # pixels to shrink box
+
+# --- Harmonization ---
+harmonization:
+  strong_confidence: 1.0
+  box_confidence: 0.6
+  weak_confidence: 0.3
+  uncertainty_threshold: 0.3  # below this prob, weight is reduced
+  uncertainty_min_weight: 0.1
+
+# --- Data split ---
+split:
+  train_ratio: 0.8
+  val_ratio: 0.2
+
+# --- Supervision toggles (ablation) ---
+supervision:
+  use_fumpe: true
+  use_cadpe: true
+  use_aug_rspect: true
+  use_rspect_weak: true
+
+# --- Method toggles (ablation) ---
+method:
+  use_pseudo_labels: true
+  use_box_supervision: true
+  use_label_harmonization: true
+  use_consistency_loss: false
+  use_soft_box_target: true
+  use_soft_pseudo_target: false
+  use_source_aware_weighting: true
+
+# --- Teacher / Student ---
+teacher:
+  use_teacher_student: true
+  share_architecture: true
+  ema_decay: 0.999
+
+# --- Sampling ---
+sampling:
+  strong_ratio: 0.4
+  box_ratio: 0.3
+  weak_ratio: 0.3
+
+# --- wandb ---
+wandb:
+  use_wandb: true
+  project: "HarmoPE"
+  entity: null
+  mode: "online"             # online / offline / disabled
+  run_name: null
+  group: null
+  tags: []
+  notes: null
+  log_images: true
+  watch_model: false

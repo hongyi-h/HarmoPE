@@ -1,0 +1,131 @@
+# Ablation configurations
+# Each entry under 'ablations' is a separate run
+_base_: "default.yaml"
+
+ablations:
+  # V1: supervised only (FUMPE pixel-level)
+  supervised_fumpe:
+    supervision:
+      use_fumpe: true
+      use_cadpe: false
+      use_aug_rspect: false
+      use_rspect_weak: false
+    method:
+      use_pseudo_labels: false
+      use_box_supervision: false
+      use_label_harmonization: false
+      use_consistency_loss: false
+      use_source_aware_weighting: false
+    wandb:
+      run_name: "ablation_supervised_fumpe"
+      tags: ["ablation", "fumpe_only"]
+
+  # V2: strong only (FUMPE + CAD-PE)
+  supervised_strong:
+    supervision:
+      use_fumpe: true
+      use_cadpe: true
+      use_aug_rspect: false
+      use_rspect_weak: false
+    method:
+      use_pseudo_labels: false
+      use_box_supervision: false
+      use_label_harmonization: false
+      use_consistency_loss: false
+      use_source_aware_weighting: false
+    wandb:
+      run_name: "ablation_supervised_strong"
+      tags: ["ablation", "strong_only"]
+
+  # V3: strong + box
+  strong_plus_box:
+    supervision:
+      use_fumpe: true
+      use_cadpe: true
+      use_aug_rspect: true
+      use_rspect_weak: false
+    method:
+      use_pseudo_labels: false
+      use_box_supervision: true
+      use_label_harmonization: true
+      use_consistency_loss: false
+      use_soft_box_target: true
+      use_source_aware_weighting: true
+    wandb:
+      run_name: "ablation_strong_box"
+      tags: ["ablation", "strong_box"]
+
+  # V4: strong + weak (with pseudo labels)
+  strong_plus_weak:
+    supervision:
+      use_fumpe: true
+      use_cadpe: true
+      use_aug_rspect: false
+      use_rspect_weak: true
+    method:
+      use_pseudo_labels: true
+      use_box_supervision: false
+      use_label_harmonization: true
+      use_consistency_loss: false
+      use_soft_pseudo_target: false
+      use_source_aware_weighting: true
+    wandb:
+      run_name: "ablation_strong_weak"
+      tags: ["ablation", "strong_weak"]
+
+  # V5: full harmonized
+  harmonized_full:
+    supervision:
+      use_fumpe: true
+      use_cadpe: true
+      use_aug_rspect: true
+      use_rspect_weak: true
+    method:
+      use_pseudo_labels: true
+      use_box_supervision: true
+      use_label_harmonization: true
+      use_consistency_loss: true
+      use_soft_box_target: true
+      use_soft_pseudo_target: false
+      use_source_aware_weighting: true
+    wandb:
+      run_name: "ablation_harmonized_full"
+      tags: ["ablation", "harmonized"]
+
+  # V6: harmonized without source-aware weighting
+  harmonized_no_saw:
+    supervision:
+      use_fumpe: true
+      use_cadpe: true
+      use_aug_rspect: true
+      use_rspect_weak: true
+    method:
+      use_pseudo_labels: true
+      use_box_supervision: true
+      use_label_harmonization: true
+      use_consistency_loss: true
+      use_soft_box_target: true
+      use_soft_pseudo_target: false
+      use_source_aware_weighting: false
+    wandb:
+      run_name: "ablation_harmonized_no_saw"
+      tags: ["ablation", "no_source_weighting"]
+
+  # V7: harmonized with hard box target
+  harmonized_hard_box:
+    supervision:
+      use_fumpe: true
+      use_cadpe: true
+      use_aug_rspect: true
+      use_rspect_weak: true
+    method:
+      use_pseudo_labels: true
+      use_box_supervision: true
+      use_label_harmonization: true
+      use_consistency_loss: true
+      use_soft_box_target: false
+      use_soft_pseudo_target: false
+      use_source_aware_weighting: true
+    wandb:
+      run_name: "ablation_harmonized_hard_box"
+      tags: ["ablation", "hard_box"]

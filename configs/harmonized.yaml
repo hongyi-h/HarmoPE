@@ -1,0 +1,24 @@
+# Harmonized config: full pipeline with all supervision + harmonization
+_base_: "default.yaml"
+
+supervision:
+  use_fumpe: true
+  use_cadpe: true
+  use_aug_rspect: true
+  use_rspect_weak: true
+
+method:
+  use_pseudo_labels: true
+  use_box_supervision: true
+  use_label_harmonization: true
+  use_consistency_loss: true
+  use_soft_box_target: true
+  use_soft_pseudo_target: false
+  use_source_aware_weighting: true
+
+loss:
+  consistency_weight: 0.2
+
+wandb:
+  run_name: "harmonized_full"
+  tags: ["harmonized", "full_pipeline"]
